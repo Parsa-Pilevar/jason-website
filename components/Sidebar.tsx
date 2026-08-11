@@ -39,7 +39,7 @@ export default async function Sidebar() {
             className="mx-auto aspect-[3/4] w-40 rounded border-2 border-accent-gold object-cover"
           />
         )}
-        <h1 className="mt-5 text-left font-serif text-2xl text-ink">{profile.name}</h1>
+        <p className="mt-5 text-left font-serif text-2xl text-ink">{profile.name}</p>
         <p className="mt-1 text-left text-sm text-muted">{profile.title}</p>
         {[profile.institution, profile.department, profile.university].filter(Boolean).map((line) => (
           <p key={line} className="text-left text-sm text-muted">{line}</p>

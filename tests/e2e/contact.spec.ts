@@ -8,9 +8,17 @@ test.describe("contact page", () => {
 
   test("form posts to the configured Formspree endpoint", async ({ page }) => {
     await page.goto("/contact")
-    const form = page.locator("form")
-    await expect(form).toHaveAttribute("action", "https://formspree.io/f/mjgndnka")
-    await expect(form).toHaveAttribute("method", /post/i)
+    await page.route("https://formspree.io/f/mjgndnka", async (route) => {
+      await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ ok: true }) })
+    })
+    const requestPromise = page.waitForRequest("https://formspree.io/f/mjgndnka")
+    await page.getByLabel("Name").fill("Ada Lovelace")
+    await page.getByLabel("Email").fill("ada@example.com")
+    await page.getByLabel("Message").fill("Hello, I'd like to get in touch.")
+    await page.getByRole("button", { name: "Send" }).click()
+    const request = await requestPromise
+    expect(request.method()).toBe("POST")
+    await expect(page.getByText("Thanks, your message has been sent.")).toBeVisible()
   })
 
   test("has name, email, and message fields", async ({ page }) => {

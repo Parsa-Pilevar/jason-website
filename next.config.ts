@@ -7,6 +7,8 @@ const publicContentSecurityPolicy = [
   "connect-src 'self' *.api.sanity.io formspree.io",
   // Next.js App Router hydrates via inline bootstrap scripts, so script-src can't drop to just 'self'
   "script-src 'self' 'unsafe-inline'",
+  // framer-motion sets element styles inline at runtime for its animations
+  "style-src 'self' 'unsafe-inline'",
 ].join("; ")
 
 const nextConfig: NextConfig = {
