@@ -13,7 +13,10 @@ test.describe("page smoke tests", () => {
     test(`${path} loads with a 200 response, correct title, and no console errors`, async ({ page }) => {
       const consoleErrors: string[] = []
       page.on("console", (msg) => {
-        if (msg.type() === "error") consoleErrors.push(msg.text())
+        // dev-only React warning, its own text says it never fires in production
+        if (msg.type() === "error" && !msg.text().startsWith("eval() is not supported in this environment")) {
+          consoleErrors.push(msg.text())
+        }
       })
       page.on("pageerror", (err) => consoleErrors.push(err.message))
 
