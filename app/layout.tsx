@@ -23,9 +23,18 @@ const plexMono = IBM_Plex_Mono({
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://jasongrant-rowles.com"),
   title: "Jason Grant-Rowles",
   description:
     "Doctoral Researcher, NIHR Biomedical Research Centre: Maudsley, King's College London.",
+  openGraph: {
+    type: "website",
+    siteName: "Jason Grant-Rowles",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary",
+  },
 }
 
 export default function RootLayout({
