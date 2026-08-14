@@ -4,24 +4,20 @@ import Nav from "@/components/Nav"
 import Sidebar from "@/components/Sidebar"
 import { SanityLive } from "@/sanity/lib/live"
 import "./globals.css"
-
 const newsreader = Newsreader({
   variable: "--font-newsreader",
   subsets: ["latin"],
 })
-
 const plexSans = IBM_Plex_Sans({
   variable: "--font-plex-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 })
-
 const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
   subsets: ["latin"],
   weight: ["400", "500"],
 })
-
 export const metadata: Metadata = {
   metadataBase: new URL("https://jasongrant-rowles.com"),
   title: "Jason Grant-Rowles",
@@ -35,8 +31,15 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary",
   },
+  icons: {
+    icon: [
+      { url: "/favicon.svg", type: "image/svg+xml" },
+      { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
+    ],
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/site.webmanifest",
 }
-
 export default function RootLayout({
   children,
 }: Readonly<{
